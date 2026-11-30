@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy & Terms — Amour Jewels</title>
 <meta name="description" content="How Amour Jewels handles your data, and the terms of sale — in plain language.">
+<link rel="canonical" href="https://amourjewels.in/privacy-terms.html">
 <link rel="icon" href="https://amourbucket-media.s3.ap-south-1.amazonaws.com/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Karla:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261029">
+<link rel="stylesheet" href="css/style.css?v=20261126">
 <link rel="stylesheet" href="css/theme-atelier.css?v=20260923">
+<link rel="stylesheet" href="css/consent.css?v=20261127">
 <style>
 .policy-block{max-width:820px;margin:0 auto}
 .policy-block h2{font-size:clamp(26px,3vw,36px);margin:56px 0 6px;scroll-margin-top:100px}
@@ -104,7 +106,7 @@
     <a href="shop.html?cat=hair">Hair Accessories</a>
     <a href="shop.html?cat=groom">Groom's Jewellery</a>
     <a href="shop.html?cat=brooches">Brooches & Kalangi</a>
-    <a href="shop.html?cat=diamond">Diamond Jewellery</a>
+    <a href="shop.html?cat=diamond">American Diamond Jewellery</a>
   </div>
   <p class="m-foot">amourjewelsretail@gmail.com<br>+91 9009055502 · Mon–Sat, 11–8 IST</p>
 </aside>
@@ -147,9 +149,63 @@
   <h1>Privacy & Terms</h1><p class="lede">No fine print designed to tire you — how we handle your data and your order.</p></div></div>
   <section class="section"><div class="container"><div class="policy-block">
 <h2 id="privacy"><span>Data</span>Privacy</h2>
-<p>We collect only what an order needs: your name, contact and address. We don’t sell, rent or share your data — it goes to the courier and to nobody else. Newsletter consent is separate, one click to leave, and we don’t chase you across the internet afterwards. Payment details never touch our servers; they’re handled by our PCI-DSS payment gateway.</p>
+<p>The short version: we collect only what we need to take your order, deliver it and look after your account. We never sell your data and we never use it for advertising. It is kept in Amour Jewels’ own database, and the only others who ever receive any of it are the service providers listed below — each for one specific job.</p>
+
+<h3>What we collect, and why</h3>
+<ul>
+  <li><b>Name, email and mobile number</b> — to create your account, sign you in (password, SMS code or Google) and contact you about your orders.</li>
+  <li><b>Delivery address and phone</b> — to ship your order and so the courier can reach you.</li>
+  <li><b>Order details</b> — items, amount, payment reference and status — to fulfil your order, give you tracking and invoices, handle returns, and keep the tax records the law requires.</li>
+  <li><b>Marketing emails — only if you say yes.</b> You can opt in with the tick box when you sign up, in Settings → Notifications, or with the newsletter form. You can switch them off at any time, and every email carries an unsubscribe link. Order and delivery updates are separate: we always send those.</li>
+  <li><b>Messages you send us and reviews you write</b> — so we can answer you and show your review.</li>
+</ul>
+<p>Your card, UPI or bank details are entered in Razorpay’s secure payment window. They never reach our servers, and we never see or store them.</p>
+
+<h3>Who receives it</h3>
+<p>We don’t sell or rent your data, and we don’t share it with advertisers. We pass only what is needed to the service providers who help us run the store, and only for that purpose:</p>
+<ul>
+  <li><b>Razorpay</b> — takes your payment.</li>
+  <li><b>Shiprocket and our courier partners</b> — deliver your order (your name, address and phone number).</li>
+  <li><b>Resend</b> — sends our emails: order updates, and marketing emails if you opted in.</li>
+  <li><b>Fast2SMS</b> — sends your sign-in code by SMS.</li>
+  <li><b>Google</b> — only if you choose “Continue with Google”, to confirm who you are.</li>
+</ul>
+<p>We may also disclose information where the law requires it.</p>
+
+<h3>How long we keep it</h3>
+<p>Your account details stay until you delete your account. Order records are kept for tax and legal reasons; when you delete your account, your name, phone number and address are removed from them.</p>
+
+<h3>Your choices</h3>
+<ul>
+  <li>See and manage your details, saved addresses and email preferences in <a href="settings.html" style="color:var(--gold-deep);text-decoration:underline;text-underline-offset:3px">Settings</a>.</li>
+  <li>Delete your account at any time in Settings → Privacy &amp; data. If an order is still on its way we ask you to wait until it arrives, because the courier needs your address.</li>
+  <li>Ask us to correct or erase anything: <a href="contact.html" style="color:var(--gold-deep);text-decoration:underline;text-underline-offset:3px">contact us</a> or write to our <a href="grievance-officer.html" style="color:var(--gold-deep);text-decoration:underline;text-underline-offset:3px">Grievance Officer</a>.</li>
+</ul>
+
+<h2 id="cookies"><span>Cookies</span>Cookies &amp; browser storage</h2>
+<p>This site uses cookies and your browser’s local storage only for things it needs in order to work. We do <b>not</b> use advertising or cross-site tracking cookies. If we ever add analytics, we will ask you first.</p>
+<h3>Essential — always on</h3>
+<div class="pv-wrap"><table class="pv-table">
+  <thead><tr><th>Name</th><th>Kind</th><th>What it does</th><th>How long</th></tr></thead>
+  <tbody>
+    <tr><td>accessToken</td><td>Cookie (HttpOnly)</td><td>Keeps you signed in.</td><td>15 minutes, renewed as you browse</td></tr>
+    <tr><td>refreshToken</td><td>Cookie (HttpOnly)</td><td>Renews your sign-in so you don’t have to log in again.</td><td>7 days</td></tr>
+    <tr><td>amour_account_v1</td><td>Browser storage</td><td>Your name and email / phone, shown in the header and Settings.</td><td>Until you sign out</td></tr>
+    <tr><td>amour_cart_v1</td><td>Browser storage</td><td>Your shopping bag.</td><td>Until you check out or sign out</td></tr>
+    <tr><td>amour_addresses_v1<br>amour_address_v1</td><td>Browser storage</td><td>Saved delivery addresses, to speed up checkout.</td><td>Until you remove them</td></tr>
+    <tr><td>amour_wishlist_v1</td><td>Browser storage</td><td>Pieces you saved.</td><td>Until you remove them</td></tr>
+    <tr><td>amour_currency_v1</td><td>Browser storage</td><td>The currency prices are shown in.</td><td>Until cleared</td></tr>
+    <tr><td>amour_reviewed_v1</td><td>Browser storage</td><td>Remembers which orders you have already reviewed.</td><td>Until cleared</td></tr>
+    <tr><td>amour_catalogue_v1<br>amour_coupon_active_v1</td><td>Session storage</td><td>Speeds up browsing; remembers a coupon you applied.</td><td>Until you close the tab</td></tr>
+    <tr><td>amour_cookie_notice_v1</td><td>Browser storage</td><td>Remembers your answer to the cookie notice.</td><td>Until cleared</td></tr>
+  </tbody>
+</table></div>
+<p>You can clear the saved addresses, currency and review history from this browser in <a href="settings.html#privacy" style="color:var(--gold-deep);text-decoration:underline;text-underline-offset:3px">Settings → Privacy &amp; data</a>, or through your browser’s own settings.</p>
+<h3>Content from other sites</h3>
+<p>Like most websites, our pages load fonts from Google Fonts, product photos from our image host (Amazon S3), a few page photos from Unsplash, and currency flags from flagcdn. When your browser fetches these, those servers can see your IP address. The Razorpay payment window loads only at checkout, and Google’s sign-in button only on the sign-in and register pages.</p>
+<p><button type="button" class="ck-btn" data-cookie-settings>Review my cookie choice</button></p>
 <h2 id="terms"><span>Sale</span>Terms of Sale</h2>
-<p>All prices are in INR and inclusive of GST. Product photography is of the actual designs, but natural stones and pearls vary by nature — consider it a feature, not a flaw. Slight size variation (5%) is normal for hand-finished work. By ordering, you confirm you’re 18+ or shopping with a guardian’s blessing. Disputes, if ever, settle in the courts of India — where everything we make begins.</p>
+<p>All prices are in INR and inclusive of GST. Product photography is of the actual designs, but stones and pearls can vary slightly in shade and shape — consider it part of the handcrafted charm. Slight size variation (5%) is normal for hand-finished work. By ordering, you confirm you’re 18+ or shopping with a guardian’s blessing. Disputes, if ever, settle in the courts of India — where everything we make begins.</p>
 <h2 id="company"><span>Business</span>About the Business</h2>
 <p><b>Amour Jewels Retail LLP</b> · India · amourjewelsretail@gmail.com · +91 9009055502 · Mon–Sat, 11 am – 8 pm IST. All disputes, if any, are subject to the exclusive jurisdiction of the courts of India.</p>
   <div class="help-cta"><b>Questions?</b>
@@ -195,7 +251,7 @@
           <li><a href="shop.html?cat=hair">Hair Accessories</a></li>
           <li><a href="shop.html?cat=groom">Groom's Jewellery</a></li>
           <li><a href="shop.html?cat=brooches">Brooches &amp; Kalangi</a></li>
-          <li><a href="shop.html?cat=diamond">Diamond Jewellery</a></li>
+          <li><a href="shop.html?cat=diamond">American Diamond Jewellery</a></li>
         </ul>
       </div>
       <div>
@@ -229,14 +285,14 @@
         <a href="shop.html?cat=bracelets">Amour Jewels Kadas &amp; Bracelets</a>
         <a href="shop.html?collection=bridal">Amour Jewels Bridal Jewellery</a>
         <a href="shop.html?collection=new">Amour Jewels New Arrivals</a>
-        <a href="shop.html">Amour Jewels 92.5 Silver Jewellery</a>
-        <a href="shop.html">Amour Jewels Gold Vermeil Jewels</a>
-        <a href="shop.html">Amour Jewels Polki Jewels</a>
-        <a href="shop.html">Jewels Online India</a>
+        <a href="shop.html">Anti-Tarnish Jewellery</a>
+        <a href="shop.html">Fade-Resistant Artificial Jewellery</a>
+        <a href="shop.html">Kundan &amp; Polki-Style Jewellery</a>
+        <a href="shop.html">Artificial Jewellery Online India</a>
         <a href="shop.html">Handcrafted Jewels India</a>
         <a href="gift-card.html">Amour Jewels Gift Cards</a>
       </nav>
-      <p class="ft-copy"><b>Amour Jewels</b> — handcrafted <b>jewels</b> in 92.5 silver &amp; 18k gold vermeil: necklaces, earrings, rings, kadas and pearls. Shop <b>Amour Jewels</b> online in India with insured shipping &amp; 7-day exchange.</p>
+      <p class="ft-copy"><b>Amour Jewels</b> — <b>artificial jewellery</b> with an anti-tarnish, fade-resistant finish: necklaces, earrings, rings, kadas and bridal sets. Shop <b>Amour Jewels</b> online in India with insured shipping &amp; 7-day exchange.</p>
     </div>
   </div>
   <div class="footer-bottom">
@@ -245,6 +301,7 @@
       <div class="pay-chips"><span>UPI</span><span>Visa</span><span>Mastercard</span><span>RuPay</span><span>NetBanking</span></div>
       <div class="fb-links">
         <a href="privacy-terms.html">Privacy</a>
+          <a href="privacy-terms.html#cookies">Cookies</a>
           <a href="privacy-terms.html#terms">Terms</a>
           <a href="shipping-policy.html">Shipping</a>
           <a href="returns-exchange.html">Returns</a>
@@ -255,11 +312,12 @@
 
 
 <script defer src="js/api.js?v=20261122"></script>
-  <script src="js/products.js?v=20261107" defer></script>
+  <script src="js/products.js?v=20261130" defer></script>
 <script src="js/store-config.js?v=20261107" defer></script>
 <script src="js/analytics.js?v=20261008" defer></script>
 <script src="js/currency.js?v=20261013" defer></script>
-<script src="js/main.js?v=20261122" defer></script>
+<script src="js/main.js?v=20261130" defer></script>
+<script src="js/cookie-notice.js?v=20261125" defer></script>
 <script src="js/shop-dropdown.js?v=20261107" defer></script>
 </body>
 </html>

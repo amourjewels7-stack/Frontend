@@ -802,7 +802,7 @@ window.initTestiSlider = initTestiSlider;
 
 /* ---------- global commerce chrome (all pages) ---------- */
 function initGlobalCommerce() {
-  loadAnalytics();
+  if (typeof consentAnalytics === 'function' && consentAnalytics()) loadAnalytics();   /* never before the visitor accepts */
   if (document.body.classList.contains('adm-body')) return;
 
   /* WhatsApp floating button */
@@ -819,7 +819,7 @@ function initGlobalCommerce() {
      (Track Order intentionally NOT injected into the nav — it lives on
      track.html itself + footer + orders page.) */
   const lists = $$('.site-footer .fm-grid ul');
-  const helpUl = lists.find(ul => ul.querySelector('a[href="policies.html#shipping"]'));
+  const helpUl = lists.find(ul => ul.querySelector('a[href="shipping-policy.html"]'));
   const shopUl = lists.find(ul => ul.querySelector('a[href="shop.html?collection=new"]'));
   /* Track Your Order lives in the footer as a WhatsApp deep link (a.wa-track);
      only inject the track.html fallback when that link is missing. */
@@ -827,10 +827,10 @@ function initGlobalCommerce() {
     const li = document.createElement('li');
     li.innerHTML = '<a href="track.html">Track Your Order</a>';
     helpUl.insertBefore(li, helpUl.firstChild);
-    ['cancellation|Cancellation Policy', 'warranty|Warranty', 'grievance|Grievance Officer'].forEach(pair => {
-      const [anchor, label] = pair.split('|');
+    ['cancellation-policy.html|Cancellation Policy', 'warranty.html|Warranty', 'grievance-officer.html|Grievance Officer'].forEach(pair => {
+      const [page, label] = pair.split('|');
       const li2 = document.createElement('li');
-      li2.innerHTML = `<a href="policies.html#${anchor}">${label}</a>`;
+      li2.innerHTML = `<a href="${page}">${label}</a>`;
       helpUl.appendChild(li2);
     });
   }
@@ -840,9 +840,9 @@ function initGlobalCommerce() {
     shopUl.appendChild(li);
   }
   const fb = $('.fb-links');
-  if (fb && !fb.querySelector('a[href="policies.html#cancellation"]')) {
+  if (fb && !fb.querySelector('a[href="cancellation-policy.html"]')) {
     const a = document.createElement('a');
-    a.href = 'policies.html#cancellation'; a.textContent = 'Cancellation';
+    a.href = 'cancellation-policy.html'; a.textContent = 'Cancellation';
     fb.appendChild(a);
   }
 
@@ -950,3 +950,22 @@ amourReady(async () => {
   }
   if (getProfile()) await cartPull();
 });
+
+/* ---------- SEO: set title / description / canonical / social tags from JS (shop + product pages) ---------- */
+function setPageSeo(o) {
+  const head = document.head;
+  const upsert = (sel, make) => { let el = head.querySelector(sel); if (!el) { el = make(); head.appendChild(el); } return el; };
+  const meta = (attr, key, val) => {
+    if (val == null) return;
+    upsert('meta[' + attr + '="' + key + '"]', () => { const m = document.createElement('meta'); m.setAttribute(attr, key); return m; }).setAttribute('content', val);
+  };
+  if (o.title) { document.title = o.title; meta('property', 'og:title', o.title); meta('name', 'twitter:title', o.title); }
+  if (o.description) { meta('name', 'description', o.description); meta('property', 'og:description', o.description); meta('name', 'twitter:description', o.description); }
+  if (o.canonical) {
+    upsert('link[rel="canonical"]', () => { const l = document.createElement('link'); l.rel = 'canonical'; return l; }).setAttribute('href', o.canonical);
+    meta('property', 'og:url', o.canonical);
+  }
+  if (o.image) { meta('property', 'og:image', o.image); meta('name', 'twitter:image', o.image); }
+  if (o.type) meta('property', 'og:type', o.type);
+  if (o.noindex) meta('name', 'robots', 'noindex, follow');
+}

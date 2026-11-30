@@ -55,6 +55,29 @@ function bannerCopy() {
   if (lede) lede.textContent = l;
 }
 
+/* Search-engine tags that follow the filter: every category / collection gets its own title, description and canonical. */
+function applyShopSeo() {
+  const BASE = 'https://amourjewels.in/shop.html';
+  const COLLECTIONS = { new: 'New Arrivals', bridal: 'Bridal Artificial Jewellery', bestsellers: 'Best Sellers', spotted: 'Spotted', core: 'Everyday Icons' };
+  let title = 'Shop Anti-Tarnish Artificial Jewellery Online | Amour Jewels';
+  let description = 'Shop anti-tarnish, fade-resistant artificial jewellery online in India: necklaces, earrings, bangles, kadas, bridal sets and more. Insured shipping, 7-day exchange.';
+  let canonical = BASE, noindex = false;
+  if (shopState.cat && CATEGORIES[shopState.cat]) {
+    const label = CATEGORIES[shopState.cat].label;
+    title = label + ' — Anti-Tarnish Artificial Jewellery | Amour Jewels';
+    description = 'Shop ' + label.toLowerCase() + ' in anti-tarnish, fade-resistant artificial jewellery. Insured shipping across India and 7-day exchange.';
+    canonical = BASE + '?cat=' + encodeURIComponent(shopState.cat);
+  } else if (shopState.coll && COLLECTIONS[shopState.coll]) {
+    const label = COLLECTIONS[shopState.coll];
+    title = label + ' — Anti-Tarnish Artificial Jewellery | Amour Jewels';
+    description = 'Explore ' + label + ' from Amour Jewels: anti-tarnish, fade-resistant artificial jewellery with insured shipping across India and 7-day exchange.';
+    canonical = BASE + '?collection=' + encodeURIComponent(shopState.coll);
+  } else if (shopState.q) {
+    noindex = true;            /* internal search results should not be indexed */
+  }
+  if (typeof setPageSeo === 'function') setPageSeo({ title: title, description: description, canonical: canonical, noindex: noindex });
+}
+
 function buildFilters() {
   const catWrap = $('#catFilter');
   const collWrap = $('#collFilter');
@@ -281,6 +304,7 @@ amourReady(() => {
   } /* end dropdown guard */
 
   bannerCopy();
+  applyShopSeo();
   buildFilters();
   const sel = $('#sortSel');
   if (sel) {
