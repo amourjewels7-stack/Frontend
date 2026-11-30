@@ -1,0 +1,33 @@
+/* ============================================================
+   AMOUR JEWELS — Cookie notice + privacy-page tables
+   Uses only the storefront's own tokens (css/style.css).
+   ============================================================ */
+.ck-notice{
+  position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(720px,calc(100vw - 32px));z-index:240;
+  background:var(--champagne);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+  padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  animation:ckIn .45s var(--ease);
+}
+.ck-notice p{flex:1 1 340px;margin:0;font-size:13.5px;line-height:1.6;color:var(--cocoa)}
+.ck-notice p b{color:var(--espresso);font-weight:500}
+.ck-notice a{color:var(--gold-deep);text-decoration:underline;text-underline-offset:3px}
+.ck-acts{display:flex;gap:10px;flex-wrap:wrap}
+.ck-btn{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:13px 20px;border:1px solid var(--line);background:var(--champagne);color:var(--espresso);border-radius:var(--r);cursor:pointer;transition:all .25s var(--ease);white-space:nowrap}
+.ck-btn:hover{background:var(--espresso);border-color:var(--espresso);color:#fff}
+.ck-btn.dark{background:var(--espresso);border-color:var(--espresso);color:#fff}
+.ck-btn.dark:hover{background:var(--espresso-2)}
+@keyframes ckIn{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (max-width:560px){
+  .ck-notice{bottom:12px;padding:16px;gap:14px}
+  .ck-acts{width:100%}
+  .ck-btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.ck-notice{animation:none}}
+
+/* privacy page: cookie / storage table */
+.pv-wrap{overflow-x:auto;margin:14px 0 6px;border:1px solid var(--line-soft);border-radius:var(--r)}
+.pv-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+.pv-table th{text-align:left;font:500 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);padding:12px 14px;border-bottom:1px solid var(--line);background:var(--ivory)}
+.pv-table td{padding:12px 14px;border-bottom:1px solid var(--line-soft);color:var(--taupe);vertical-align:top;line-height:1.55}
+.pv-table tr:last-child td{border-bottom:0}
+.pv-table td:first-child{color:var(--espresso);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;white-space:nowrap}

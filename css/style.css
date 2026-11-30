@@ -1103,7 +1103,8 @@ h1 em,h2 em,h3 em,h4 em{font-style:italic;font-weight:400}
 @media(max-width:560px){.acct-form .two{grid-template-columns:1fr}}
 
 /* — floating currency switcher (bottom-left · panel opens upward) — */
-.cur-switch{position:fixed;left:22px;bottom:22px;z-index:250;display:flex;flex-direction:column;align-items:flex-start;gap:14px;font-family:var(--sans)}
+.cur-switch{position:fixed;left:22px;bottom:22px;z-index:250;display:flex;flex-direction:column;align-items:flex-start;gap:14px;font-family:var(--sans);pointer-events:none} /* the box also holds the closed dropdown — it must not block clicks on the page behind it */
+.cur-switch .cur-btn{pointer-events:auto}
 .cur-panel{
   display:flex;flex-direction:column;gap:2px;
   background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
