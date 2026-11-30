@@ -158,7 +158,7 @@ function infoHTML(p) {
         <button class="acc-head">Care &amp; Composition
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg>
         </button>
-        <div class="acc-body"><div class="acc-body-in"><p>Wear it, love it — just keep it away from perfume, chlorine and the gym. Wipe with the flannel pouch after wear and store flat. Its anti-tarnish finish is designed to keep its colour and shine; a soft cloth wipe after wearing keeps it looking its best.</p></div></div>
+        <div class="acc-body"><div class="acc-body-in"><p>Wear it, love it — just keep it away from perfume, chlorine and the gym. Wipe with the flannel pouch after wear and store flat. Vermeil matures like everything beautiful: a soft patina is normal; a gold-tone polish cloth brings the shine right back.</p></div></div>
       </div>
       <div class="acc">
         <button class="acc-head">Shipping &amp; Returns
@@ -265,13 +265,8 @@ amourReady(() => {
   if (CATALOGUE_ERROR) { root.innerHTML = '<div class="shop-empty"><h3>We couldn’t load this piece</h3><p>Please check your connection and refresh.</p></div>'; return; }
   const id = new URLSearchParams(window.location.search).get('id');
   const p = productById(id);
-  if (!p) { document.title = 'Piece not found — Amour Jewels'; setPageSeo({ noindex: true }); root.innerHTML = '<div class="shop-empty"><h3>We couldn’t find that piece</h3><p>It may have sold out or been retired. <a href="shop.html">Browse the collection →</a></p></div>'; return; }
-  setPageSeo({
-    title: p.name + ' | Anti-Tarnish Jewellery | Amour Jewels',
-    description: p.name + ' — anti-tarnish, fade-resistant artificial jewellery by Amour Jewels. ' + money(p.price) + '. Insured shipping across India and 7-day exchange.',
-    canonical: 'https://amourjewels.in/product.html?id=' + encodeURIComponent(p.id),
-    image: p.img, type: 'product'
-  });
+  if (!p) { document.title = 'Piece not found — Amour Jewels'; root.innerHTML = '<div class="shop-empty"><h3>We couldn’t find that piece</h3><p>It may have sold out or been retired. <a href="shop.html">Browse the collection →</a></p></div>'; return; }
+  document.title = p.name + ' — Amour Jewels';
   try {
     root.innerHTML = galleryHTML(p) + infoHTML(p);
     bindPDP(p);
@@ -292,8 +287,6 @@ amourReady(() => {
     image: [p.img, p.alt],
     description: p.desc,
     brand: { '@type': 'Brand', name: 'Amour Jewels' },
-    category: 'Artificial jewellery',
-    itemCondition: 'https://schema.org/NewCondition',
     offers: {
       '@type': 'Offer',
       priceCurrency: 'INR',

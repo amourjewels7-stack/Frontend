@@ -153,8 +153,9 @@ function stNotificationsHTML() {
 
 function stPrivacyHTML() {
   return `
-    ${stRow('Privacy policy & terms', 'How we handle your information.', '<a class="st-btn" href="privacy-terms.html">Read</a>')}
-    ${stRow('Saved data on this device', 'Your saved addresses, currency choice and review history are kept in this browser.', '<button class="st-btn" type="button" id="stClear">Clear</button>')}
+    ${stRow('How we use your data', 'What we collect, why, and the few partners who receive it for payment, delivery and email. We never sell it.', '<a class="st-btn" href="privacy-terms.html#privacy">Read</a>')}
+    ${stRow('Cookies & browser storage', 'Exactly what this site stores in your browser. No advertising or tracking cookies.', '<a class="st-btn" href="privacy-terms.html#cookies">See the list</a>')}
+    ${stRow('Saved data on this device', 'Your saved addresses, currency choice and review history are kept in this browser (listed under Cookies &amp; browser storage).', '<button class="st-btn" type="button" id="stClear">Clear</button>')}
     ${stRow('Delete account', 'Permanently removes your account and saved bag. Past orders stay on record for tax purposes, with your name, phone and address removed.', '<button class="st-btn danger" type="button" id="stDelete">Delete account</button>')}`;
 }
 

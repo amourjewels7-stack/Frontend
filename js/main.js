@@ -950,22 +950,3 @@ amourReady(async () => {
   }
   if (getProfile()) await cartPull();
 });
-
-/* ---------- SEO: set title / description / canonical / social tags from JS (shop + product pages) ---------- */
-function setPageSeo(o) {
-  const head = document.head;
-  const upsert = (sel, make) => { let el = head.querySelector(sel); if (!el) { el = make(); head.appendChild(el); } return el; };
-  const meta = (attr, key, val) => {
-    if (val == null) return;
-    upsert('meta[' + attr + '="' + key + '"]', () => { const m = document.createElement('meta'); m.setAttribute(attr, key); return m; }).setAttribute('content', val);
-  };
-  if (o.title) { document.title = o.title; meta('property', 'og:title', o.title); meta('name', 'twitter:title', o.title); }
-  if (o.description) { meta('name', 'description', o.description); meta('property', 'og:description', o.description); meta('name', 'twitter:description', o.description); }
-  if (o.canonical) {
-    upsert('link[rel="canonical"]', () => { const l = document.createElement('link'); l.rel = 'canonical'; return l; }).setAttribute('href', o.canonical);
-    meta('property', 'og:url', o.canonical);
-  }
-  if (o.image) { meta('property', 'og:image', o.image); meta('name', 'twitter:image', o.image); }
-  if (o.type) meta('property', 'og:type', o.type);
-  if (o.noindex) meta('name', 'robots', 'noindex, follow');
-}
